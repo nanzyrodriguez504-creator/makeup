@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>makeup nanzy — Belleza y Maquillaje</title>
+
+  <!-- Fuente cursiva (Dancing Script) para el nombre -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --azul-claro: #5BC0FF; /* azul claro solicitado */
+      --gris-claro: #f5f7fb;
+      --texto: #222;
+      --accent: #FF6B6B;
+      --max-width: 1100px;
+    }
+
+    /* Reset simple */
+    *{box-sizing: border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:var(--texto);
+      background: white; /* fondo blanco */
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    .container{
+      width:90%;
+      max-width:var(--max-width);
+      margin:0 auto;
+    }
+
+    /* Header / Nav */
+    header{
+      border-bottom: 1px solid #eee;
+      background: white;
+      position:sticky;
+      top:0;
+      z-index:100;
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+      padding:1rem 0;
+    }
+
+    .brand{
+      display:flex;
+      gap:.75rem;
+      align-items:center;
+      text-decoration:none;
+      color:var(--texto);
+    }
+
+    /* El logo/nombre en cursiva y azul claro */
+    .brand .logo {
+      font-family: "Dancing Script", cursive;
+      font-size:1.9rem;
+      color:var(--azul-claro);
+      font-weight:700;
+      text-decoration:none;
+      line-height:1;
+    }
+
+    nav ul{
+      list-style:none;
+      margin:0;
+      padding:0;
+      display:flex;
+      gap:1rem;
+      align-items:center;
+    }
+    nav a{
+      color:var(--texto);
+      text-decoration:none;
+      padding:.3rem .6rem;
+      border-radius:6px;
+      font-weight:500;
+      font-size:.95rem;
+    }
+    nav a:hover{background:var(--gris-claro)}
+
+    /* Small screen nav */
+    .mobile-toggle{
+      display:none;
+      background:transparent;
+      border:0;
+      font-size:1.2rem;
+    }
+
+    /* Hero */
+    .hero{
+      padding:3.2rem 0;
+      display:flex;
+      gap:2rem;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .hero .left{
+      flex:1 1 480px;
+    }
+    .hero h1{
+      margin:0 0 .6rem 0;
+      font-size:2.1rem;
+      line-height:1.03;
+    }
+    .hero p{margin:0 0 1rem 0; color:#444}
+
+    .cta-row{display:flex; gap:.8rem; flex-wrap:wrap}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:.6rem;
+      padding:.65rem 1rem;
+      border-radius:10px;
+      border:0;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .btn-primary{ background: var(--azul-claro); color:white }
+    .btn-secondary{ background: transparent; border:1px solid #ddd }
+
+    .hero .right{
+      flex:0 1 380px;
+      text-align:center;
+    }
+    .product-mock{
+      width:260px;
+      height:320px;
+      border-radius:14px;
+      box-shadow: 0 10px 30px rgba(90,120,150,0.08);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(180deg,#fff,#fafafa);
+      border:1px solid #f1f5f9;
+    }
+
+    /* Sections */
+    section{padding:2.2rem 0; border-bottom:1px solid #f2f4f8}
+    section h2{margin:0 0 1rem 0}
+
+    .grid{
+      display:grid;
+      gap:1rem;
+    }
+
+    /* Productos */
+    .products-grid{
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+    .card{
+      background:white;
+      padding:1rem;
+      border-radius:10px;
+      box-shadow:0 6px 18px rgba(50,60,90,0.04);
+      border: 1px solid #f3f6fb;
+    }
+    .card img{ width:100%; height:150px; object-fit:cover; border-radius:8px }
+    .price { font-weight:700; margin-top:.5rem; }
+
+    /* Gallery */
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+      gap:.6rem;
+    }
+    .gallery .item{ height:120px; border-radius:8px; background:linear-gradient(#fff,#f8fafc); display:flex; align-items:center; justify-content:center; font-weight:600; color:#888; border:1px dashed #eee }
+
+    /* Blog list */
+    .blog-list{ grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); }
+
+    /* Testimonials */
+    .testi{ display:flex; gap:1rem; flex-wrap:wrap }
+    .testi .t{ flex:1 1 260px; padding:1rem; border-radius:10px; background:#fff; border:1px solid #f4f7fb }
+
+    /* FAQ */
+    .faq .q{ margin-bottom:.5rem; font-weight:600 }
+    .faq .a{ margin:0 0 1rem 0; color:#555 }
+
+    /* Contact form */
+    form .row{ display:flex; gap:.6rem; flex-wrap:wrap }
+    input[type=text], input[type=email], textarea, select{
+      width:100%;
+      padding:.6rem .7rem;
+      border-radius:8px;
+      border:1px solid #e6eef8;
+      background: #fff;
+      font-size:.95rem;
+    }
+    textarea{ min-height:110px; resize:vertical }
+
+    /* Footer */
+    footer{
+      padding:2rem 0;
+      background:#fafcff;
+      color:#333;
+    }
+    .footer-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
+      gap:1rem;
+      align-items:start;
+    }
+    .socials a{ margin-right:.5rem; text-decoration:none; font-weight:600; color:var(--azul-claro) }
+
+    /* Small screens */
+    @media (max-width:850px){
+      .hero{flex-direction:column; text-align:left}
+      .mobile-toggle{display:inline-block}
+      nav ul{display:none}
+      nav ul.open{display:flex; flex-direction:column; position:absolute; top:68px; right:10px; background:white; padding:1rem; box-shadow:0 8px 24px rgba(30,40,60,0.08); border-radius:8px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav" role="navigation" aria-label="Navegación principal">
+      <a class="brand" href="#home">
+        <span class="logo">makeup nanzy</span>
+      </a>
+
+      <nav aria-label="Menú principal">
+        <button class="mobile-toggle" aria-expanded="false" aria-controls="menu" id="mobileBtn">☰</button>
+        <ul id="menu">
+          <li><a href="#home">Inicio</a></li>
+          <li><a href="#about">Sobre Nosotros</a></li>
+          <li><a href="#services">Servicios</a></li>
+          <li><a href="#shop">Tienda</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#contact">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:.6rem">
+        <button class="btn" id="searchBtn" title="Buscar">🔍</button>
+        <button class="btn" id="accountBtn" title="Cuenta">👤</button>
+        <button class="btn" id="cartBtn" title="Carrito">🛒 <span id="cartCount" style="font-weight:700;margin-left:.3rem">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="home">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="left">
+        <h1 id="hero-title">Tu belleza, nuestro arte</h1>
+        <p>Bienvenida a <strong>makeup nanzy</strong>. Productos profesionales, tips de maquillaje y servicios personalizados para resaltar tu mejor versión.</p>
+
+        <div class="cta-row">
+          <button class="btn btn-primary" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Comprar ahora</button>
+          <button class="btn btn-secondary" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Ver servicios</button>
+        </div>
+
+        <p style="margin-top:1rem;color:#666;font-size:.95rem">Envíos a todo México • Garantía de calidad • Asesoría personalizada</p>
+      </div>
+
+      <div class="right" aria-hidden="true">
+        <div class="product-mock" role="img" aria-label="Caja de maquillaje">
+          <div>
+            <div style="font-weight:700;color:#666">Makeup Nanzy</div>
+            <div style="font-size:.85rem;color:#999;margin-top:.4rem">Colección Primavera</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">Sobre makeup nanzy</h2>
+      <div class="grid" style="grid-template-columns: 1fr 320px; gap:1.1rem; align-items:start;">
+        <div>
+          <p><strong>makeup nanzy</strong> nace de la pasión por la belleza y el cuidado de la piel. Ofrecemos productos cruelty-free, asesorías de maquillaje y servicios para eventos. Nuestro objetivo es que te sientas segura y radiante.</p>
+          <ul>
+            <li>Asesorías personalizadas</li>
+            <li>Productos profesionales</li>
+            <li>Talleres y maquillaje para eventos</li>
+          </ul>
+        </div>
+        <aside style="background:#fff;padding:1rem;border-radius:8px;border:1px solid #f1f5f9">
+          <strong>Horario</strong>
+          <p style="margin:.25rem 0 0 0">Lun - Vie: 9:00 - 18:00<br>Sáb: 10:00 - 15:00</p>
+          <p style="margin-top:.6rem;font-size:.95rem">Tel: <a href="tel:+5215512345678">55 1234 5678</a></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" aria-labelledby="services-title">
+      <h2 id="services-title">Servicios</h2>
+      <div class="grid" style="grid-template-columns: repeat(auto-fit,minmax(220px,1fr));">
+        <div class="card">
+          <h3>Maquillaje social</h3>
+          <p>Maquillaje para eventos, bodas y sesiones de fotos.</p>
+          <div style="margin-top:.6rem"><span class="price">$700 MXN</span></div>
+          <div style="margin-top:.8rem"><button class="btn btn-primary" onclick="addToCart('Servicio: Maquillaje social',700)">Reservar</button></div>
+        </div>
+        <div class="card">
+          <h3>Asesoría de color</h3>
+          <p>Encuentra tonos que favorezcan tu tono de piel y estilo.</p>
+          <div style="margin-top:.6rem"><span class="price">$400 MXN</span></div>
+          <div style="margin-top:.8rem"><button class="btn btn-primary" onclick="addToCart('Servicio: Asesoría de color',400)">Reservar</button></div>
+        </div>
+        <div class="card">
+          <h3>Talleres</h3>
+          <p>Clases grupales sobre técnicas y cuidado de piel.</p>
+          <div style="margin-top:.6rem"><span class="price">$350 MXN</span></div>
+          <div style="margin-top:.8rem"><button class="btn btn-primary" onclick="addToCart('Servicio: Taller',350)">Reservar</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section id="shop" aria-labelledby="shop-title">
+      <h2 id="shop-title">Tienda</h2>
+      <p>Productos curados por nuestro equipo — maquillaje, brochas y cuidado de la piel.</p>
+
+      <div class="grid products-grid">
+        <!-- Producto 1 -->
+        <article class="card" aria-labelledby="p1">
+          <img src="https://via.placeholder.com/480x300?text=Base+Flawless" alt="Base Flawless - placeholder">
+          <h3 id="p1">Base Flawless</h3>
+          <p>Acabado natural, alta duración.</p>
+          <div class="price">$420 MXN</div>
+          <div style="margin-top:.6rem; display:flex; gap:.5rem">
+            <button class="btn btn-primary" onclick="addToCart('Base Flawless',420)">Añadir al carrito</button>
+            <button class="btn btn-secondary" onclick="quickView('Base Flawless', 'Base de larga duración, acabado natural. Incluye muestras.')">Vista rápida</button>
+          </div>
+        </article>
+
+        <!-- Producto 2 -->
+        <article class="card" aria-labelledby="p2">
+          <img src="https://via.placeholder.com/480x300?text=Paleta+Ojos" alt="Paleta de sombras - placeholder">
+          <h3 id="p2">Paleta Ojos</h3>
+          <p>Tonales mate y brillantes.</p>
+          <div class="price">$520 MXN</div>
+          <div style="margin-top:.6rem; display:flex; gap:.5rem">
+            <button class="btn btn-primary" onclick="addToCart('Paleta Ojos',520)">Añadir al carrito</button>
+            <button class="btn btn-secondary" onclick="quickView('Paleta Ojos', 'Paleta con 12 tonos versátiles para día y noche.')">Vista rápida</button>
+          </div>
+        </article>
+
+        <!-- Producto 3 -->
+        <article class="card" aria-labelledby="p3">
+          <img src="https://via.placeholder.com/480x300?text=Bálsamo+Labial" alt="Bálsamo labial - placeholder">
+          <h3 id="p3">Bálsamo Labial</h3>
+          <p>Hidratación y brillo sutil.</p>
+          <div class="price">$150 MXN</div>
+          <div style="margin-top:.6rem; display:flex; gap:.5rem">
+            <button class="btn btn-primary" onclick="addToCart('Bálsamo Labial',150)">Añadir al carrito</button>
+            <button class="btn btn-secondary" onclick="quickView('Bálsamo Labial', 'Fórmula con manteca de karité y aceites naturales.')">Vista rápida</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Galería</h2>
+      <p>Inspiración, looks reales y antes/después.</p>
+      <div class="gallery" aria-hidden="false">
+        <div class="item">Look 1</div>
+        <div class="item">Look 2</div>
+        <div class="item">Look 3</div>
+        <div class="item">Look 4</div>
+        <div class="item">Look 5</div>
+        <div class="item">Look 6</div>
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section id="blog" aria-labelledby="blog-title">
+      <h2 id="blog-title">Blog</h2>
+      <p>Consejos de maquillaje, reseñas y tendencias.</p>
+      <div class="grid blog-list">
+        <article class="card">
+          <h3>Cómo elegir la base perfecta</h3>
+          <p>Guía rápida para identificar tu subtono y textura ideal.</p>
+          <a href="#" class="btn btn-secondary" aria-label="Leer artículo">Leer</a>
+        </article>
+        <article class="card">
+          <h3>Tendencias de color - 2025</h3>
+          <p>Colores que dominan las pasarelas y street style.</p>
+          <a href="#" class="btn btn-secondary">Leer</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section id="testimonials" aria-labelledby="testi-title">
+      <h2 id="testi-title">Testimonios</h2>
+      <div class="testi">
+        <div class="t">
+          <p>"Excelente atención y productos de calidad. Mi maquillaje duró toda la noche."</p>
+          <div style="font-weight:700;margin-top:.4rem">— Andrea</div>
+        </div>
+        <div class="t">
+          <p>"Las asesorías me ayudaron a encontrar los tonos que más me favorecen."</p>
+          <div style="font-weight:700;margin-top:.4rem">— Sofía</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Preguntas frecuentes</h2>
+      <div class="faq">
+        <div>
+          <div class="q">¿Hacen envío a toda la república?</div>
+          <div class="a">Sí, contamos con envíos nacionales. El tiempo depende de la ubicación.</div>
+        </div>
+        <div>
+          <div class="q">¿Los productos son cruelty-free?</div>
+          <div class="a">Sí, trabajamos con marcas y fórmulas no testeadas en animales.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contacto</h2>
+      <div class="grid" style="grid-template-columns:1fr 320px; gap:1rem; align-items:start;">
+        <form class="card" onsubmit="submitContact(event)" aria-labelledby="contact-title">
+          <div class="row">
+            <div style="flex:1">
+              <label for="name">Nombre</label>
+              <input id="name" name="name" type="text" required placeholder="Tu nombre">
+            </div>
+            <div style="width:260px">
+              <label for="phone">Teléfono</label>
+              <input id="phone" name="phone" type="text" placeholder="55 1234 5678">
+            </div>
+          </div>
+
+          <div style="margin-top:.6rem">
+            <label for="email">Correo</label>
+            <input id="email" name="email" type="email" required placeholder="tu@ejemplo.com">
+          </div>
+
+          <div style="margin-top:.6rem">
+            <label for="message">Mensaje</label>
+            <textarea id="message" name="message" placeholder="¿En qué te podemos ayudar?"></textarea>
+          </div>
+
+          <div style="margin-top:.8rem; display:flex; gap:.6rem">
+            <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+            <button type="reset" class="btn btn-secondary">Borrar</button>
+          </div>
+        </form>
+
+        <aside style="padding:1rem">
+          <div style="background:#fff;padding:1rem;border-radius:8px;border:1px solid #f1f5f9">
+            <h4>Newsletter</h4>
+            <p>Suscríbete para recibir ofertas y tips.</p>
+            <form onsubmit="subscribeNewsletter(event)">
+              <input type="email" id="newsletterEmail" placeholder="tu@correo.com" required>
+              <div style="margin-top:.6rem">
+                <button class="btn btn-primary" type="submit">Suscribirme</button>
+              </div>
+            </form>
+          </div>
+
+          <div style="margin-top:.8rem">
+            <strong>Dirección</strong>
+            <p style="margin:.3rem 0 0 0">Ciudad de México</p>
+            <p style="margin:.3rem 0 0 0">Correo: <a href="mailto:info@makeupnanzy.com">info@makeupnanzy.com</a></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="font-family:'Dancing Script',cursive;font-size:1.4rem;color:var(--azul-claro)">makeup nanzy</div>
+          <p style="margin-top:.4rem">Belleza responsable y pasión por el detalle.</p>
+        </div>
+
+        <div>
+          <strong>Enlaces</strong>
+          <ul style="list-style:none;padding:0;margin:.5rem 0 0 0">
+            <li><a href="#shop">Tienda</a></li>
+            <li><a href="#services">Servicios</a></li>
+            <li><a href="#blog">Blog</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <strong>Legal</strong>
+          <ul style="list-style:none;padding:0;margin:.5rem 0 0 0">
+            <li><a href="#">Términos</a></li>
+            <li><a href="#">Política de privacidad</a></li>
+            <li><a href="#">Envíos y devoluciones</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <strong>Síguenos</strong>
+          <div class="socials" style="margin-top:.5rem">
+            <a href="#" aria-label="Instagram">Instagram</a><br>
+            <a href="#" aria-label="Facebook">Facebook</a><br>
+            <a href="#" aria-label="TikTok">TikTok</a>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:1.2rem; text-align:center; font-size:.9rem; color:#666">
+        © <span id="year"></span> makeup nanzy — Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal / Quick view and Cart (simulado) -->
+  <div id="modal" role="dialog" aria-hidden="true" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,20,30,0.45);padding:1rem;">
+    <div style="background:white;border-radius:10px;padding:1rem;max-width:600px;width:100%;box-shadow:0 30px 80px rgba(10,20,40,0.4);position:relative">
+      <button onclick="closeModal()" style="position:absolute;right:12px;top:12px;border:0;background:transparent;font-size:1.2rem">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // Valores iniciales
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile nav toggle
+    const mobileBtn = document.getElementById('mobileBtn');
+    const menu = document.getElementById('menu');
+    mobileBtn.addEventListener('click', () => {
+      const isOpen = menu.classList.toggle('open');
+      mobileBtn.setAttribute('aria-expanded', isOpen);
+    });
+
+    // Modal handling
+    function openModal(html){
+      const modal = document.getElementById('modal');
+      document.getElementById('modalContent').innerHTML = html;
+      modal.style.display = 'flex';
+      modal.setAttribute('aria-hidden','false');
+    }
+    function closeModal(){
+      const modal = document.getElementById('modal');
+      modal.style.display='none';
+      modal.setAttribute('aria-hidden','true');
+      document.getElementById('modalContent').innerHTML = '';
+    }
+
+    // Quick view sample
+    function quickView(title, desc){
+      openModal(
+        '<h3>'+escapeHtml(title)+'</h3><p>'+escapeHtml(desc)+'</p><div style="margin-top:10px"><button class="btn btn-primary" onclick="addToCart(\''+escapeHtml(title)+'\', 0)">Añadir al carrito</button></div>'
+      );
+    }
+
+    // Carrito simulado
+    const cart = [];
+    function addToCart(name, price){
+      cart.push({name, price});
+      document.getElementById('cartCount').textContent = cart.length;
+      // Mensaje pequeño
+      openModal('<h3>Agregado</h3><p>Se añadió <strong>'+escapeHtml(name)+'</strong> al carrito.</p><div style="margin-top:.6rem"><button class="btn btn-primary" onclick="viewCart()">Ver carrito</button><button class="btn btn-secondary" onclick="closeModal()">Seguir viendo</button></div>');
+    }
+
+    function viewCart(){
+      const total = cart.reduce((s,i)=>s+i.price,0);
+      let html = '<h3>Carrito</h3>';
+      if(cart.length===0){
+        html += '<p>Tu carrito está vacío.</p>';
+      } else {
+        html += '<ul style="padding-left:1rem">';
+        cart.forEach((it, idx) => {
+          html += '<li>' + escapeHtml(it.name) + (it.price ? ' — $' + it.price + ' MXN' : '') + ' <button style="margin-left:.6rem" onclick="removeFromCart('+idx+')">Eliminar</button></li>';
+        });
+        html += '</ul>';
+        html += '<p style="font-weight:700;margin-top:.5rem">Total: $' + total + ' MXN</p>';
+        html += '<div style="margin-top:.6rem"><button class="btn btn-primary" onclick="checkout()">Pagar</button> <button class="btn btn-secondary" onclick="closeModal()">Seguir comprando</button></div>';
+      }
+      openModal(html);
+    }
+
+    function removeFromCart(idx){
+      cart.splice(idx,1);
+      document.getElementById('cartCount').textContent = cart.length;
+      viewCart();
+    }
+
+    function checkout(){
+      // Simulación - en producción conectar con gateway de pagos
+      openModal('<h3>Pago</h3><p>Funcionalidad de pago simulada. Integrar pasarela (Stripe, Conekta, PayPal) en producción.</p><div style="margin-top:.6rem"><button class="btn btn-primary" onclick="confirmCheckout()">Confirmar</button></div>');
+    }
+    function confirmCheckout(){
+      cart.length = 0;
+      document.getElementById('cartCount').textContent = 0;
+      openModal('<h3>Gracias</h3><p>Tu compra ha sido registrada (simulado).</p><div style="margin-top:.6rem"><button class="btn btn-primary" onclick="closeModal()">Cerrar</button></div>');
+    }
+
+    // Event listeners for header buttons
+    document.getElementById('cartBtn').addEventListener('click', viewCart);
+    document.getElementById('searchBtn').addEventListener('click', ()=> {
+      const query = prompt('Buscar en makeup nanzy — escribe tu búsqueda:');
+      if(query) alert('Buscando: ' + query + ' (simulado)');
+    });
+    document.getElementById('accountBtn').addEventListener('click', ()=> {
+      openModal('<h3>Cuenta</h3><p>Inicia sesión o regístrate (simulado).</p><div style="margin-top:.6rem"><button class="btn btn-primary" onclick="closeModal()">Iniciar sesión</button></div>');
+    });
+
+    // Formularios
+    function submitContact(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value || 'Amiga';
+      openModal('<h3>Mensaje enviado</h3><p>Gracias, ' + escapeHtml(name) + '. Hemos recibido tu mensaje y te responderemos pronto.</p><div style="margin-top:.6rem"><button class="btn btn-primary" onclick="closeModal()">Aceptar</button></div>');
+      e.target.reset();
+    }
+
+    function subscribeNewsletter(e){
+      e.preventDefault();
+      const em = document.getElementById('newsletterEmail').value;
+      openModal('<h3>¡Gracias!</h3><p>El correo <strong>'+escapeHtml(em)+'</strong> se ha suscrito a la newsletter (simulado).</p><div style="margin-top:.6rem"><button class="btn btn-primary" onclick="closeModal()">Cerrar</button></div>');
+      e.target.reset();
+    }
+
+    // Escape básico para evitar inyección en modal de ejemplo
+    function escapeHtml(str){
+      if(!str) return '';
+      return String(str).replace(/[&<>"']/g, function(m){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]; });
+    }
+
+    // Cerrar modal con ESC
+    document.addEventListener('keydown', (e)=> {
+      if(e.key === 'Escape') closeModal();
+    });
+
+    // Close modal on click outside
+    document.getElementById('modal').addEventListener('click', (ev)=> {
+      if(ev.target.id === 'modal') closeModal();
+    });
+  </script>
+</body>
+</html>
